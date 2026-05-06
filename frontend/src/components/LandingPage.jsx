@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Mail, ArrowRight, Users, Building2, MessagesSquare, CircleCheck, ArrowUpRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const LandingPage = () => {
+  const navigate = useNavigate();
   const [selectedRole, setSelectedRole] = useState('resident');
   const [selectedRoleCTA, setSelectedRoleCTA] = useState('resident');
   const [email, setEmail] = useState('');
@@ -10,38 +12,45 @@ const LandingPage = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Form submitted:', { email, role: selectedRole });
+    // Navigate to thank you page
+    navigate('/thank-you');
   };
 
   const handleSubmitCTA = (e) => {
     e.preventDefault();
     console.log('CTA Form submitted:', { email: emailCTA, role: selectedRoleCTA });
+    // Navigate to thank you page
+    navigate('/thank-you');
   };
 
   return (
     <div className="min-h-screen bg-stone-50 font-body">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-stone-50/80 backdrop-blur-md border-b border-stone-200">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-6 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 py-5 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <img 
               src="/civicbot-logo.jpeg" 
               alt="CivicBot Logo" 
-              className="h-7 w-auto"
+              className="h-10 w-auto"
             />
           </div>
           <div className="flex items-center gap-4">
             <span className="text-xs tracking-[0.2em] uppercase font-bold text-[#8B5CF6] hidden sm:inline-block">
               Coming Soon
             </span>
-            <button className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.30)] hover:-translate-y-0.5">
+            <a 
+              href="#waitlist-form-hero"
+              className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.30)] hover:-translate-y-0.5"
+            >
               Join the waitlist
-            </button>
+            </a>
           </div>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-24 md:pb-32 grain-texture">
+      <section className="relative pt-32 pb-24 md:pb-32 grain-texture bg-stone-50">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             {/* Left Content */}
@@ -335,7 +344,7 @@ const LandingPage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 md:py-32">
+      <section className="py-24 md:py-32 bg-stone-50">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="bg-stone-900 rounded-[2rem] p-10 md:p-16 text-white relative overflow-hidden">
             <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#8B5CF6] opacity-60 blur-3xl"></div>
@@ -425,6 +434,30 @@ const LandingPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Footer */}
+      <footer className="bg-stone-50 border-t border-stone-200 py-12">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="flex items-center gap-2">
+              <img 
+                src="/civicbot-logo.jpeg" 
+                alt="CivicBot Logo" 
+                className="h-8 w-auto"
+              />
+            </div>
+            <div className="flex flex-col md:flex-row items-center gap-6 text-sm text-stone-600">
+              <a href="mailto:info@civicbot.co.uk" className="hover:text-[#8B5CF6] transition-colors flex items-center gap-2">
+                <Mail className="w-4 h-4" />
+                info@civicbot.co.uk
+              </a>
+              <p className="text-stone-500">
+                © 2025 CivicBot. Building bridges between residents and councils.
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
