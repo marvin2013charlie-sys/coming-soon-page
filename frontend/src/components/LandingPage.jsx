@@ -26,7 +26,7 @@ const LandingPage = () => {
   return (
     <div className="min-h-screen bg-stone-100 font-body">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-stone-100/80 backdrop-blur-md border-b border-stone-300">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200">
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-5 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <img 
