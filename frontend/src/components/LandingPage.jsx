@@ -1,14 +1,20 @@
 import React, { useState } from 'react';
-import { Mail, ArrowRight, Users, Building2, MessagesSquare } from 'lucide-react';
+import { Mail, ArrowRight, Users, Building2, MessagesSquare, CircleCheck, ArrowUpRight } from 'lucide-react';
 
 const LandingPage = () => {
   const [selectedRole, setSelectedRole] = useState('resident');
+  const [selectedRoleCTA, setSelectedRoleCTA] = useState('resident');
   const [email, setEmail] = useState('');
+  const [emailCTA, setEmailCTA] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Form submitted:', { email, role: selectedRole });
-    // Handle form submission
+  };
+
+  const handleSubmitCTA = (e) => {
+    e.preventDefault();
+    console.log('CTA Form submitted:', { email: emailCTA, role: selectedRoleCTA });
   };
 
   return (
@@ -62,7 +68,7 @@ const LandingPage = () => {
               
               {/* Waitlist Form */}
               <div className="mt-10">
-                <form onSubmit={handleSubmit} className="w-full max-w-xl">
+                <form onSubmit={handleSubmit} className="w-full max-w-xl" id="waitlist-form-hero">
                   {/* Role Selection */}
                   <div className="flex flex-wrap gap-2 mb-3">
                     <button
@@ -170,6 +176,250 @@ const LandingPage = () => {
               <div className="absolute -top-4 -left-4 bg-white border border-stone-200 rounded-full px-4 py-2 shadow-md text-xs font-medium text-stone-700 hidden md:flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                 Beta opening soon
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Marquee Banner */}
+      <div className="bg-[#8B5CF6] text-white py-5 overflow-hidden border-y border-[#7C3AED]">
+        <div className="flex animate-marquee whitespace-nowrap">
+          {[...Array(10)].map((_, i) => (
+            <div key={i} className="flex items-center gap-6 px-6">
+              <span className="text-xs tracking-[0.25em] uppercase font-medium text-[#E9D5FF]">
+                Built with councils, not at them
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E9D5FF]/50"></span>
+              <span className="text-xs tracking-[0.25em] uppercase font-medium text-[#E9D5FF]">
+                Open to every ward
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E9D5FF]/50"></span>
+              <span className="text-xs tracking-[0.25em] uppercase font-medium text-[#E9D5FF]">
+                Privacy-first, by design
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E9D5FF]/50"></span>
+              <span className="text-xs tracking-[0.25em] uppercase font-medium text-[#E9D5FF]">
+                Plain language, every time
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E9D5FF]/50"></span>
+              <span className="text-xs tracking-[0.25em] uppercase font-medium text-[#E9D5FF]">
+                Real updates, no PR fluff
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E9D5FF]/50"></span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Explainer Section */}
+      <section className="py-24 md:py-32 bg-white border-y border-stone-200">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="max-w-3xl">
+            <div className="text-xs tracking-[0.2em] uppercase font-bold text-[#8B5CF6] mb-6">
+              The problem · The bridge
+            </div>
+            <h2 className="font-display text-3xl sm:text-5xl tracking-tight font-bold text-stone-900 leading-tight">
+              Residents shout into the void.<br />
+              Councils drown in noise.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-stone-600">
+              A pothole stays open for months. A planning notice gets missed. A town hall meeting reaches twelve people. 
+              The disconnect isn't because anyone stopped caring — it's because the wires between residents and councils 
+              were never built for how we live now. CivicBot rebuilds them.
+            </p>
+          </div>
+
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+            {/* For Residents Card */}
+            <div className="md:col-span-6 bg-stone-50 border border-stone-200 rounded-3xl overflow-hidden flex flex-col">
+              <div className="aspect-[16/10] w-full overflow-hidden">
+                <img
+                  src="https://static.prod-images.emergentagent.com/jobs/048b04ef-3522-45d2-bdad-dbf43f3ad159/images/7995b883076a068a48581684f342ba067f900d50addd1f507ebb86662059ee80.png"
+                  alt="A diverse community gathering in a park"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-8 md:p-10">
+                <div className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase font-bold text-[#8B5CF6] mb-4">
+                  <Users className="w-3.5 h-3.5" />
+                  For residents
+                </div>
+                <h3 className="font-display text-2xl md:text-3xl tracking-tight font-bold text-stone-900 leading-snug">
+                  Report it once. Track it like a parcel.
+                </h3>
+                <p className="mt-4 text-stone-600 leading-relaxed">
+                  Tell CivicBot in plain English. It routes the right department, chases updates, and tells you when 
+                  something actually moves. No more PDF forms. No more "we'll get back to you."
+                </p>
+                <ul className="mt-6 space-y-2 text-sm text-stone-700">
+                  <li className="flex items-start gap-2">
+                    <CircleCheck className="w-4 h-4 mt-0.5 text-[#8B5CF6] shrink-0" />
+                    <span>Speak naturally — voice or text, any language</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CircleCheck className="w-4 h-4 mt-0.5 text-[#8B5CF6] shrink-0" />
+                    <span>See real-time progress on local issues</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CircleCheck className="w-4 h-4 mt-0.5 text-[#8B5CF6] shrink-0" />
+                    <span>Vote on what your neighbourhood needs next</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            {/* For Councils Card */}
+            <div className="md:col-span-6 bg-[#8B5CF6] text-white rounded-3xl overflow-hidden flex flex-col">
+              <div className="aspect-[16/10] w-full overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1653249257009-ada4b34e0776?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBjaXR5JTIwaGFsbHxlbnwwfHx8fDE3NzgwNjExNjR8MA&ixlib=rb-4.1.0&q=85"
+                  alt="Modern city hall architecture"
+                  className="w-full h-full object-cover opacity-95"
+                />
+              </div>
+              <div className="p-8 md:p-10">
+                <div className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase font-bold text-[#E9D5FF] mb-4">
+                  <Building2 className="w-3.5 h-3.5" />
+                  For councils
+                </div>
+                <h3 className="font-display text-2xl md:text-3xl tracking-tight font-bold leading-snug">
+                  Signal, not 4,000 unread emails.
+                </h3>
+                <p className="mt-4 text-[#E9D5FF] leading-relaxed">
+                  CivicBot clusters resident input by ward, by topic, by urgency. Your team sees what's actually 
+                  happening on the ground — and responds with one click that reaches everyone affected.
+                </p>
+                <ul className="mt-6 space-y-2 text-sm text-white/90">
+                  <li className="flex items-start gap-2">
+                    <CircleCheck className="w-4 h-4 mt-0.5 text-[#E9D5FF] shrink-0" />
+                    <span>Live heatmap of resident concerns</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CircleCheck className="w-4 h-4 mt-0.5 text-[#E9D5FF] shrink-0" />
+                    <span>Auto-summarised case files for officers</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CircleCheck className="w-4 h-4 mt-0.5 text-[#E9D5FF] shrink-0" />
+                    <span>Broadcast updates that don't get lost in inboxes</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Bridge Card */}
+          <div className="mt-12 flex flex-col md:flex-row items-center justify-between gap-6 bg-stone-50 border border-stone-200 rounded-3xl p-8 md:p-10">
+            <div className="flex items-center gap-5">
+              <div className="w-14 h-14 rounded-2xl bg-[#8B5CF6] flex items-center justify-center shrink-0">
+                <MessagesSquare className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <p className="text-xs tracking-[0.2em] uppercase font-bold text-[#8B5CF6]">
+                  The CivicBot bridge
+                </p>
+                <p className="font-display text-xl md:text-2xl text-stone-900 mt-1 tracking-tight font-bold">
+                  One conversation that flows both ways.
+                </p>
+              </div>
+            </div>
+            <a
+              href="#waitlist-form-hero"
+              className="inline-flex items-center gap-2 text-[#8B5CF6] font-medium hover:gap-3 transition-all"
+            >
+              Be first in line
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="bg-stone-900 rounded-[2rem] p-10 md:p-16 text-white relative overflow-hidden">
+            <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#8B5CF6] opacity-60 blur-3xl"></div>
+            
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+              <div className="lg:col-span-7">
+                <div className="text-xs tracking-[0.2em] uppercase font-bold text-[#E9D5FF] mb-5">
+                  Get on the list
+                </div>
+                <h2 className="font-display text-3xl sm:text-5xl tracking-tight font-bold leading-tight">
+                  We're opening CivicBot ward by ward.<br />
+                  Make sure yours is one of them.
+                </h2>
+                <p className="mt-5 text-lg text-stone-300 max-w-xl">
+                  Early members shape the first version — features, language, priorities. 
+                  You'll hear from a real person, not a launch funnel.
+                </p>
+              </div>
+              
+              <div className="lg:col-span-5">
+                <form onSubmit={handleSubmitCTA} className="w-full max-w-xl" id="waitlist-form-cta">
+                  {/* Role Selection */}
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedRoleCTA('resident')}
+                      className={`text-xs tracking-wide px-4 py-2 rounded-full border transition-all ${
+                        selectedRoleCTA === 'resident'
+                          ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
+                          : 'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'
+                      }`}
+                    >
+                      I'm a resident
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedRoleCTA('council')}
+                      className={`text-xs tracking-wide px-4 py-2 rounded-full border transition-all ${
+                        selectedRoleCTA === 'council'
+                          ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
+                          : 'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'
+                      }`}
+                    >
+                      I'm with a council
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedRoleCTA('curious')}
+                      className={`text-xs tracking-wide px-4 py-2 rounded-full border transition-all ${
+                        selectedRoleCTA === 'curious'
+                          ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
+                          : 'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'
+                      }`}
+                    >
+                      Just curious
+                    </button>
+                  </div>
+                  
+                  {/* Email Input */}
+                  <div className="flex flex-col sm:flex-row gap-3 items-stretch">
+                    <div className="relative flex-1">
+                      <Mail className="w-4 h-4 absolute left-5 top-1/2 -translate-y-1/2 text-stone-400" />
+                      <input
+                        type="email"
+                        placeholder="your@email.com"
+                        value={emailCTA}
+                        onChange={(e) => setEmailCTA(e.target.value)}
+                        className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-full pl-12 pr-6 py-4 outline-none text-stone-900 placeholder:text-stone-400 transition-all"
+                        required
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-full px-7 py-4 font-medium transition-all duration-300 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.30)] hover:-translate-y-0.5 disabled:opacity-60 disabled:translate-y-0 inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      Get early access
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                  
+                  <p className="mt-3 text-xs text-stone-400">
+                    No spam. Unsubscribe in one click. We'll only write when there's something real to share.
+                  </p>
+                </form>
               </div>
             </div>
           </div>
