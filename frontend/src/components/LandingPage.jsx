@@ -24,15 +24,15 @@ const LandingPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 font-body">
+    <div className="min-h-screen bg-stone-100 font-body">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-stone-50/80 backdrop-blur-md border-b border-stone-200">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-stone-100/80 backdrop-blur-md border-b border-stone-300">
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-5 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <img 
               src="/civicbot-logo.jpeg" 
               alt="CivicBot Logo" 
-              className="h-10 w-auto"
+              className="h-16 w-auto"
             />
           </div>
           <div className="flex items-center gap-4">
@@ -50,7 +50,7 @@ const LandingPage = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-24 md:pb-32 grain-texture bg-stone-50">
+      <section className="relative pt-32 pb-24 md:pb-32 grain-texture bg-stone-100">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             {/* Left Content */}
@@ -180,12 +180,6 @@ const LandingPage = () => {
                   </div>
                 </div>
               </div>
-              
-              {/* Beta Badge */}
-              <div className="absolute -top-4 -left-4 bg-white border border-stone-200 rounded-full px-4 py-2 shadow-md text-xs font-medium text-stone-700 hidden md:flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                Beta opening soon
-              </div>
             </div>
           </div>
         </div>
@@ -222,7 +216,7 @@ const LandingPage = () => {
       </div>
 
       {/* Explainer Section */}
-      <section className="py-24 md:py-32 bg-white border-y border-stone-200">
+      <section className="py-24 md:py-32 bg-white border-y border-stone-300">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl">
             <div className="text-xs tracking-[0.2em] uppercase font-bold text-[#8B5CF6] mb-6">
@@ -241,7 +235,7 @@ const LandingPage = () => {
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
             {/* For Residents Card */}
-            <div className="md:col-span-6 bg-stone-50 border border-stone-200 rounded-3xl overflow-hidden flex flex-col">
+            <div className="md:col-span-6 bg-stone-100 border border-stone-300 rounded-3xl overflow-hidden flex flex-col">
               <div className="aspect-[16/10] w-full overflow-hidden">
                 <img
                   src="https://static.prod-images.emergentagent.com/jobs/048b04ef-3522-45d2-bdad-dbf43f3ad159/images/7995b883076a068a48581684f342ba067f900d50addd1f507ebb86662059ee80.png"
@@ -318,7 +312,7 @@ const LandingPage = () => {
           </div>
 
           {/* Bridge Card */}
-          <div className="mt-12 flex flex-col md:flex-row items-center justify-between gap-6 bg-stone-50 border border-stone-200 rounded-3xl p-8 md:p-10">
+          <div className="mt-12 flex flex-col md:flex-row items-center justify-between gap-6 bg-stone-100 border border-stone-300 rounded-3xl p-8 md:p-10">
             <div className="flex items-center gap-5">
               <div className="w-14 h-14 rounded-2xl bg-[#8B5CF6] flex items-center justify-center shrink-0">
                 <MessagesSquare className="w-6 h-6 text-white" />
@@ -344,7 +338,7 @@ const LandingPage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 md:py-32 bg-stone-50">
+      <section className="py-24 md:py-32 bg-stone-100">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="bg-stone-900 rounded-[2rem] p-10 md:p-16 text-white relative overflow-hidden">
             <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#8B5CF6] opacity-60 blur-3xl"></div>
@@ -436,14 +430,14 @@ const LandingPage = () => {
       </section>
 
       {/* Footer */}
-      <footer className="bg-stone-50 border-t border-stone-200 py-12">
+      <footer className="bg-stone-100 border-t border-stone-300 py-12">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
               <img 
                 src="/civicbot-logo.jpeg" 
                 alt="CivicBot Logo" 
-                className="h-8 w-auto"
+                className="h-10 w-auto"
               />
             </div>
             <div className="flex flex-col md:flex-row items-center gap-6 text-sm text-stone-600">
