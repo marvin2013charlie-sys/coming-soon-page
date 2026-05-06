@@ -6,7 +6,7 @@ const ThankYou = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-stone-100 font-body flex items-center justify-center px-6">
+    <div className="min-h-screen bg-white font-body flex items-center justify-center px-6">
       <div className="max-w-2xl w-full text-center">
         {/* Logo */}
         <div className="flex justify-center mb-8">
