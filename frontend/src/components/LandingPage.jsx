@@ -489,15 +489,27 @@ const LandingPage = () => {
                 className="h-10 w-auto" />
 
             </div>
-            <div className="flex flex-col md:flex-row items-center gap-6 text-sm text-stone-600">
-              <a href="mailto:info@civicbot.co.uk" className="hover:text-[#8B5CF6] transition-colors flex items-center gap-2">
+            <div className="flex flex-col md:flex-row items-center gap-6 text-sm">
+              <a 
+                href="/about" 
+                className="text-stone-600 hover:text-[#8B5CF6] transition-colors"
+              >
+                About
+              </a>
+              <a 
+                href="/terms" 
+                className="text-stone-600 hover:text-[#8B5CF6] transition-colors"
+              >
+                Terms & Conditions
+              </a>
+              <a href="mailto:info@civicbot.co.uk" className="hover:text-[#8B5CF6] transition-colors flex items-center gap-2 text-stone-600">
                 <Mail className="w-4 h-4" />
                 info@civicbot.co.uk
               </a>
-              <p className="text-stone-600">© 2026 CivicBot. Building bridges between residents and councils.
-
-              </p>
             </div>
+          </div>
+          <div className="text-center mt-6">
+            <p className="text-sm text-stone-500">© 2026 CivicBot. Building bridges between residents and councils.</p>
           </div>
         </div>
       </footer>
