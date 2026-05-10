@@ -4,6 +4,7 @@ import LandingPage from "./components/LandingPage";
 import ThankYou from "./components/ThankYou";
 import About from "./components/About";
 import TermsAndConditions from "./components/TermsAndConditions";
+import AdminDashboard from "./components/AdminDashboard";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Route path="/thank-you" element={<ThankYou />} />
           <Route path="/about" element={<About />} />
           <Route path="/terms" element={<TermsAndConditions />} />
+          <Route path="/admin" element={<AdminDashboard />} />
         </Routes>
       </BrowserRouter>
     </div>

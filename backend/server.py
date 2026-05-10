@@ -143,6 +143,25 @@ async def get_waitlist_stats():
             detail="Failed to retrieve statistics"
         )
 
+@api_router.get("/admin/waitlist")
+async def get_all_waitlist_entries():
+    """Get all waitlist entries for admin dashboard"""
+    try:
+        entries = await db.waitlist.find().sort("created_at", -1).to_list(1000)
+        
+        # Convert ObjectId to string for JSON serialization
+        for entry in entries:
+            entry['_id'] = str(entry['_id'])
+        
+        return entries
+        
+    except Exception as e:
+        logger.error(f"Error retrieving waitlist entries: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to retrieve waitlist entries"
+        )
+
 @api_router.post("/chat", response_model=ChatResponse)
 async def chat(message: ChatMessage):
     """
