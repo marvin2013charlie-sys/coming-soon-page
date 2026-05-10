@@ -9,18 +9,66 @@ const LandingPage = () => {
   const [email, setEmail] = useState('');
   const [emailCTA, setEmailCTA] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     console.log('Form submitted:', { email, role: selectedRole });
-    // Navigate to thank you page
-    navigate('/thank-you');
+    
+    try {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/waitlist/signup`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: email,
+          role: selectedRole
+        })
+      });
+      
+      const data = await response.json();
+      
+      if (response.ok) {
+        // Navigate to thank you page on success
+        navigate('/thank-you');
+      } else {
+        // Show error message
+        alert(data.detail || 'Failed to join waitlist. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      alert('Network error. Please check your connection and try again.');
+    }
   };
 
-  const handleSubmitCTA = (e) => {
+  const handleSubmitCTA = async (e) => {
     e.preventDefault();
     console.log('CTA Form submitted:', { email: emailCTA, role: selectedRoleCTA });
-    // Navigate to thank you page
-    navigate('/thank-you');
+    
+    try {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/waitlist/signup`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: emailCTA,
+          role: selectedRoleCTA
+        })
+      });
+      
+      const data = await response.json();
+      
+      if (response.ok) {
+        // Navigate to thank you page on success
+        navigate('/thank-you');
+      } else {
+        // Show error message
+        alert(data.detail || 'Failed to join waitlist. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      alert('Network error. Please check your connection and try again.');
+    }
   };
 
   return (
