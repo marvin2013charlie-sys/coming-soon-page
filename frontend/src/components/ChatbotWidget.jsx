@@ -104,37 +104,37 @@ const ChatbotWidget = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-body">
+    <div className="fixed bottom-6 right-6 z-50 font-body max-md:bottom-4 max-md:right-4 max-md:left-4">
       {/* Chat Window */}
       {isOpen && (
         <div 
           className={`mb-4 bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden transition-all duration-300 ${
-            isMinimized ? 'h-16' : 'h-[600px]'
-          } w-[380px] flex flex-col`}
+            isMinimized ? 'h-16' : 'h-[600px] max-md:h-[70vh]'
+          } w-[380px] max-md:w-full flex flex-col`}
         >
           {/* Header */}
-          <div className="bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] p-4 flex items-center justify-between text-white">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                <MessageCircle className="w-5 h-5" />
+          <div className="bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] p-4 max-md:p-3 flex items-center justify-between text-white">
+            <div className="flex items-center gap-3 max-md:gap-2">
+              <div className="w-10 h-10 max-md:w-8 max-md:h-8 rounded-full bg-white/20 flex items-center justify-center">
+                <MessageCircle className="w-5 h-5 max-md:w-4 max-md:h-4" />
               </div>
               <div>
-                <h3 className="font-semibold text-sm">CivicBot Assistant</h3>
-                <p className="text-xs text-white/80">AI-powered support</p>
+                <h3 className="font-semibold text-sm max-md:text-xs">CivicBot Assistant</h3>
+                <p className="text-xs max-md:text-[10px] text-white/80">AI-powered support</p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 max-md:gap-1">
               <button
                 onClick={() => setIsMinimized(!isMinimized)}
                 className="hover:bg-white/20 p-1.5 rounded-lg transition-colors"
               >
-                <Minimize2 className="w-4 h-4" />
+                <Minimize2 className="w-4 h-4 max-md:w-3.5 max-md:h-3.5" />
               </button>
               <button
                 onClick={toggleChat}
                 className="hover:bg-white/20 p-1.5 rounded-lg transition-colors"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4 max-md:w-3.5 max-md:h-3.5" />
               </button>
             </div>
           </div>
@@ -179,7 +179,7 @@ const ChatbotWidget = () => {
               </div>
 
               {/* Input Area */}
-              <div className="p-4 bg-white border-t border-stone-200">
+              <div className="p-4 max-md:p-3 bg-white border-t border-stone-200">
                 <div className="flex gap-2">
                   <input
                     ref={inputRef}
@@ -188,18 +188,18 @@ const ChatbotWidget = () => {
                     onChange={(e) => setInputMessage(e.target.value)}
                     onKeyPress={handleKeyPress}
                     placeholder="Type your message..."
-                    className="flex-1 px-4 py-2.5 border border-stone-200 rounded-full focus:outline-none focus:ring-2 focus:ring-[#8B5CF6] focus:border-transparent text-sm"
+                    className="flex-1 px-4 py-2.5 max-md:px-3 max-md:py-2 max-md:text-sm border border-stone-200 rounded-full focus:outline-none focus:ring-2 focus:ring-[#8B5CF6] focus:border-transparent text-sm"
                     disabled={isLoading}
                   />
                   <button
                     onClick={handleSendMessage}
                     disabled={isLoading || !inputMessage.trim()}
-                    className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white p-2.5 rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white p-2.5 max-md:p-2 rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                   >
-                    <Send className="w-5 h-5" />
+                    <Send className="w-5 h-5 max-md:w-4 max-md:h-4" />
                   </button>
                 </div>
-                <p className="text-[10px] text-stone-400 mt-2 text-center">
+                <p className="text-[10px] max-md:text-[9px] text-stone-400 mt-2 text-center">
                   Powered by AI • Free support for CivicBot
                 </p>
               </div>
@@ -211,12 +211,12 @@ const ChatbotWidget = () => {
       {/* Floating Button */}
       <button
         onClick={toggleChat}
-        className="bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] text-white w-16 h-16 rounded-full shadow-2xl hover:shadow-[0_8px_24px_rgba(139,92,246,0.4)] transition-all duration-300 hover:scale-110 flex items-center justify-center group"
+        className="bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] text-white w-16 h-16 max-md:w-14 max-md:h-14 rounded-full shadow-2xl hover:shadow-[0_8px_24px_rgba(139,92,246,0.4)] transition-all duration-300 hover:scale-110 flex items-center justify-center group ml-auto"
       >
         {isOpen ? (
-          <X className="w-7 h-7 group-hover:rotate-90 transition-transform duration-300" />
+          <X className="w-7 h-7 max-md:w-6 max-md:h-6 group-hover:rotate-90 transition-transform duration-300" />
         ) : (
-          <MessageCircle className="w-7 h-7 group-hover:scale-110 transition-transform duration-300" />
+          <MessageCircle className="w-7 h-7 max-md:w-6 max-md:h-6 group-hover:scale-110 transition-transform duration-300" />
         )}
         {/* Notification Dot */}
         {!isOpen && (
