@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, ArrowRight, Users, Building2, MessagesSquare, CircleCheck, ArrowUpRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import ChatbotWidget from './ChatbotWidget';
 
 const LandingPage = () => {
   const navigate = useNavigate();
@@ -500,6 +501,9 @@ const LandingPage = () => {
           </div>
         </div>
       </footer>
+      
+      {/* Chatbot Widget */}
+      <ChatbotWidget />
     </div>);
 
 };

@@ -6,7 +6,9 @@ import os
 import logging
 from pathlib import Path
 from datetime import datetime
+import uuid
 from models import WaitlistSignup, SignupResponse
+from chat_models import ChatMessage, ChatResponse
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -29,8 +31,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Import email service after logging is configured
+# Import services after logging is configured
 from email_service import email_service
+from chatbot_service import chatbot_service
 
 
 # Add your routes to the router instead of directly to app
@@ -127,6 +130,43 @@ async def get_waitlist_stats():
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to retrieve statistics"
+        )
+
+@api_router.post("/chat", response_model=ChatResponse)
+async def chat(message: ChatMessage):
+    """
+    Handle chatbot conversations
+    """
+    try:
+        # Generate or use existing session ID
+        session_id = message.session_id or str(uuid.uuid4())
+        
+        # Get AI response
+        bot_response = await chatbot_service.get_chat_response(
+            user_message=message.message,
+            session_id=session_id
+        )
+        
+        # Store chat history in database
+        chat_entry = {
+            "session_id": session_id,
+            "user_message": message.message,
+            "bot_response": bot_response,
+            "timestamp": datetime.utcnow()
+        }
+        await db.chat_history.insert_one(chat_entry)
+        
+        return ChatResponse(
+            response=bot_response,
+            session_id=session_id,
+            timestamp=datetime.utcnow()
+        )
+        
+    except Exception as e:
+        logger.error(f"Error in chat endpoint: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to process chat message"
         )
 
 # Include the router in the main app

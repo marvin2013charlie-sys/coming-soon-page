@@ -1,6 +1,7 @@
 import React from 'react';
 import { CheckCircle, Mail } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import ChatbotWidget from './ChatbotWidget';
 
 const ThankYou = () => {
   const navigate = useNavigate();
@@ -60,6 +61,9 @@ const ThankYou = () => {
           </button>
         </div>
       </div>
+      
+      {/* Chatbot Widget */}
+      <ChatbotWidget />
     </div>
   );
 };
