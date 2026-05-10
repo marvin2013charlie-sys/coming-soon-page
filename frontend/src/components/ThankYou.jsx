@@ -1,10 +1,16 @@
 import React from 'react';
-import { CheckCircle, Mail } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { CheckCircle, Mail, MapPin, Building2 } from 'lucide-react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import ChatbotWidget from './ChatbotWidget';
 
 const ThankYou = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  
+  // Get council info from navigation state
+  const councilName = location.state?.councilName || null;
+  const councilArea = location.state?.councilArea || null;
+  const postcode = location.state?.postcode || null;
 
   return (
     <div className="min-h-screen bg-white font-body flex items-center justify-center px-6">
@@ -37,6 +43,28 @@ const ThankYou = () => {
         <p className="text-lg text-stone-500 mb-8">
           We're launching ward by ward, and you'll be among the first to know when CivicBot arrives in your neighbourhood.
         </p>
+
+        {/* Council Information */}
+        {councilName && (
+          <div className="bg-white border border-stone-200 rounded-2xl p-6 mb-8 max-w-md mx-auto">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 rounded-xl bg-[#8B5CF6] flex items-center justify-center">
+                <Building2 className="w-6 h-6 text-white" />
+              </div>
+              <div className="text-left">
+                <p className="text-xs uppercase tracking-wider font-bold text-stone-500">Your Council Area</p>
+                <p className="text-lg font-bold text-stone-900">{councilName}</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 text-left">
+              <MapPin className="w-5 h-5 text-[#8B5CF6] mt-0.5" />
+              <div>
+                <p className="text-sm text-stone-700 font-medium">{councilArea}</p>
+                <p className="text-sm text-stone-500">Postcode: {postcode}</p>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Contact Info */}
         <div className="bg-white border border-stone-200 rounded-2xl p-6 mb-8 inline-block">

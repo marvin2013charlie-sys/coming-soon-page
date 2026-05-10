@@ -9,10 +9,12 @@ const LandingPage = () => {
   const [selectedRoleCTA, setSelectedRoleCTA] = useState('resident');
   const [email, setEmail] = useState('');
   const [emailCTA, setEmailCTA] = useState('');
+  const [postcode, setPostcode] = useState('');
+  const [postcodeCTA, setPostcodeCTA] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Form submitted:', { email, role: selectedRole });
+    console.log('Form submitted:', { email, role: selectedRole, postcode });
     
     try {
       const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/waitlist/signup`, {
@@ -22,15 +24,22 @@ const LandingPage = () => {
         },
         body: JSON.stringify({
           email: email,
-          role: selectedRole
+          role: selectedRole,
+          postcode: postcode
         })
       });
       
       const data = await response.json();
       
       if (response.ok) {
-        // Navigate to thank you page on success
-        navigate('/thank-you');
+        // Navigate to thank you page with council info
+        navigate('/thank-you', { 
+          state: { 
+            councilName: data.council_name,
+            councilArea: data.council_area,
+            postcode: data.postcode
+          } 
+        });
       } else {
         // Show error message
         alert(data.detail || 'Failed to join waitlist. Please try again.');
@@ -43,7 +52,7 @@ const LandingPage = () => {
 
   const handleSubmitCTA = async (e) => {
     e.preventDefault();
-    console.log('CTA Form submitted:', { email: emailCTA, role: selectedRoleCTA });
+    console.log('CTA Form submitted:', { email: emailCTA, role: selectedRoleCTA, postcode: postcodeCTA });
     
     try {
       const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/waitlist/signup`, {
@@ -53,15 +62,22 @@ const LandingPage = () => {
         },
         body: JSON.stringify({
           email: emailCTA,
-          role: selectedRoleCTA
+          role: selectedRoleCTA,
+          postcode: postcodeCTA
         })
       });
       
       const data = await response.json();
       
       if (response.ok) {
-        // Navigate to thank you page on success
-        navigate('/thank-you');
+        // Navigate to thank you page with council info
+        navigate('/thank-you', { 
+          state: { 
+            councilName: data.council_name,
+            councilArea: data.council_area,
+            postcode: data.postcode
+          } 
+        });
       } else {
         // Show error message
         alert(data.detail || 'Failed to join waitlist. Please try again.');
@@ -164,18 +180,31 @@ const LandingPage = () => {
                     </button>
                   </div>
                   
-                  {/* Email Input */}
-                  <div className="flex flex-col sm:flex-row gap-3 items-stretch">
-                    <div className="relative flex-1">
-                      <Mail className="w-4 h-4 absolute left-5 top-1/2 -translate-y-1/2 text-stone-400" />
-                      <input
-                        type="email"
-                        placeholder="your@email.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-full pl-12 pr-6 py-4 outline-none text-stone-900 placeholder:text-stone-400 transition-all"
-                        required />
+                  {/* Email and Postcode Inputs */}
+                  <div className="flex flex-col gap-3">
+                    <div className="flex flex-col sm:flex-row gap-3 items-stretch">
+                      <div className="relative flex-1">
+                        <Mail className="w-4 h-4 absolute left-5 top-1/2 -translate-y-1/2 text-stone-400" />
+                        <input
+                          type="email"
+                          placeholder="your@email.com"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-full pl-12 pr-6 py-4 outline-none text-stone-900 placeholder:text-stone-400 transition-all"
+                          required />
 
+                      </div>
+                      <div className="relative sm:w-40">
+                        <input
+                          type="text"
+                          placeholder="Postcode"
+                          value={postcode}
+                          onChange={(e) => setPostcode(e.target.value.toUpperCase())}
+                          className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-full px-6 py-4 outline-none text-stone-900 placeholder:text-stone-400 transition-all"
+                          required
+                          maxLength={8}
+                        />
+                      </div>
                     </div>
                     <button
                       type="submit"
@@ -446,18 +475,31 @@ const LandingPage = () => {
                     </button>
                   </div>
                   
-                  {/* Email Input */}
-                  <div className="flex flex-col sm:flex-row gap-3 items-stretch">
-                    <div className="relative flex-1">
-                      <Mail className="w-4 h-4 absolute left-5 top-1/2 -translate-y-1/2 text-stone-400" />
-                      <input
-                        type="email"
-                        placeholder="your@email.com"
-                        value={emailCTA}
-                        onChange={(e) => setEmailCTA(e.target.value)}
-                        className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-full pl-12 pr-6 py-4 outline-none text-stone-900 placeholder:text-stone-400 transition-all"
-                        required />
+                  {/* Email and Postcode Inputs */}
+                  <div className="flex flex-col gap-3">
+                    <div className="flex flex-col sm:flex-row gap-3 items-stretch">
+                      <div className="relative flex-1">
+                        <Mail className="w-4 h-4 absolute left-5 top-1/2 -translate-y-1/2 text-stone-400" />
+                        <input
+                          type="email"
+                          placeholder="your@email.com"
+                          value={emailCTA}
+                          onChange={(e) => setEmailCTA(e.target.value)}
+                          className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-full pl-12 pr-6 py-4 outline-none text-stone-900 placeholder:text-stone-400 transition-all"
+                          required />
 
+                      </div>
+                      <div className="relative sm:w-40">
+                        <input
+                          type="text"
+                          placeholder="Postcode"
+                          value={postcodeCTA}
+                          onChange={(e) => setPostcodeCTA(e.target.value.toUpperCase())}
+                          className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-full px-6 py-4 outline-none text-stone-900 placeholder:text-stone-400 transition-all"
+                          required
+                          maxLength={8}
+                        />
+                      </div>
                     </div>
                     <button
                       type="submit"

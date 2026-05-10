@@ -34,6 +34,7 @@ logger = logging.getLogger(__name__)
 # Import services after logging is configured
 from email_service import email_service
 from chatbot_service import chatbot_service
+from postcode_service import postcode_service
 
 
 # Add your routes to the router instead of directly to app
@@ -55,10 +56,22 @@ async def signup_waitlist(signup_data: WaitlistSignup):
                 detail=f"Email {signup_data.email} is already registered on the waitlist"
             )
         
+        # Lookup council from postcode
+        council_info = postcode_service.get_council_from_postcode(signup_data.postcode)
+        
+        if not council_info.get('valid'):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Invalid UK postcode: {signup_data.postcode}"
+            )
+        
         # Create waitlist entry
         entry = {
             "email": signup_data.email.lower(),
             "role": signup_data.role,
+            "postcode": signup_data.postcode.upper(),
+            "council_name": council_info.get('council_name'),
+            "council_area": council_info.get('council_area'),
             "created_at": datetime.utcnow(),
             "email_sent": False,
             "email_sent_at": None
@@ -84,19 +97,17 @@ async def signup_waitlist(signup_data: WaitlistSignup):
                 }}
             )
             logger.info(f"✅ Confirmation email sent to {signup_data.email}")
-            
-            return SignupResponse(
-                success=True,
-                message="Successfully joined the waitlist! Check your email for confirmation.",
-                email=signup_data.email
-            )
         else:
             logger.warning(f"⚠️ Email failed to send to {signup_data.email}")
-            return SignupResponse(
-                success=True,
-                message="Joined waitlist, but confirmation email failed to send. We'll contact you soon!",
-                email=signup_data.email
-            )
+        
+        return SignupResponse(
+            success=True,
+            message="Successfully joined the waitlist! Check your email for confirmation.",
+            email=signup_data.email,
+            council_name=council_info.get('council_name'),
+            council_area=council_info.get('council_area'),
+            postcode=signup_data.postcode.upper()
+        )
         
     except HTTPException:
         raise
