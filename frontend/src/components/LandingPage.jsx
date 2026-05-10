@@ -29,20 +29,20 @@ const LandingPage = () => {
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200">
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-5 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <img 
-              src="/civicbot-logo.jpeg" 
-              alt="CivicBot Logo" 
-              className="h-16 w-auto"
-            />
+            <img
+              src="/civicbot-logo.jpeg"
+              alt="CivicBot Logo"
+              className="h-16 w-auto" />
+
           </div>
           <div className="flex items-center gap-4">
             <span className="text-xs tracking-[0.2em] uppercase font-bold text-[#8B5CF6] hidden sm:inline-block">
               Coming Soon
             </span>
-            <a 
+            <a
               href="#waitlist-form-hero"
-              className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.30)] hover:-translate-y-0.5"
-            >
+              className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.30)] hover:-translate-y-0.5">
+
               Join the waitlist
             </a>
           </div>
@@ -84,33 +84,33 @@ const LandingPage = () => {
                       type="button"
                       onClick={() => setSelectedRole('resident')}
                       className={`text-xs tracking-wide px-4 py-2 rounded-full border transition-all ${
-                        selectedRole === 'resident'
-                          ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
-                          : 'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'
-                      }`}
-                    >
+                      selectedRole === 'resident' ?
+                      'bg-[#8B5CF6] text-white border-[#8B5CF6]' :
+                      'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'}`
+                      }>
+
                       I'm a resident
                     </button>
                     <button
                       type="button"
                       onClick={() => setSelectedRole('council')}
                       className={`text-xs tracking-wide px-4 py-2 rounded-full border transition-all ${
-                        selectedRole === 'council'
-                          ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
-                          : 'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'
-                      }`}
-                    >
+                      selectedRole === 'council' ?
+                      'bg-[#8B5CF6] text-white border-[#8B5CF6]' :
+                      'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'}`
+                      }>
+
                       I'm with a council
                     </button>
                     <button
                       type="button"
                       onClick={() => setSelectedRole('curious')}
                       className={`text-xs tracking-wide px-4 py-2 rounded-full border transition-all ${
-                        selectedRole === 'curious'
-                          ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
-                          : 'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'
-                      }`}
-                    >
+                      selectedRole === 'curious' ?
+                      'bg-[#8B5CF6] text-white border-[#8B5CF6]' :
+                      'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'}`
+                      }>
+
                       Just curious
                     </button>
                   </div>
@@ -125,13 +125,13 @@ const LandingPage = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-full pl-12 pr-6 py-4 outline-none text-stone-900 placeholder:text-stone-400 transition-all"
-                        required
-                      />
+                        required />
+
                     </div>
                     <button
                       type="submit"
-                      className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-full px-7 py-4 font-medium transition-all duration-300 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.30)] hover:-translate-y-0.5 disabled:opacity-60 disabled:translate-y-0 inline-flex items-center justify-center gap-2 whitespace-nowrap"
-                    >
+                      className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-full px-7 py-4 font-medium transition-all duration-300 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.30)] hover:-translate-y-0.5 disabled:opacity-60 disabled:translate-y-0 inline-flex items-center justify-center gap-2 whitespace-nowrap">
+
                       Get early access
                       <ArrowRight className="w-4 h-4" />
                     </button>
@@ -162,8 +162,8 @@ const LandingPage = () => {
                 <img
                   src="https://static.prod-images.emergentagent.com/jobs/048b04ef-3522-45d2-bdad-dbf43f3ad159/images/6b574b7579a6677569417d1c8aec268eb76aabdc521baa6e67b430104c35c5d2.png"
                   alt="An abstract bridge connecting residents and councils"
-                  className="w-full h-full object-cover animate-slow-drift"
-                />
+                  className="w-full h-full object-cover animate-slow-drift" />
+
                 
                 {/* Overlay Card */}
                 <div className="absolute bottom-5 left-5 right-5 bg-white/85 backdrop-blur-md border border-white/60 rounded-2xl p-4 flex items-center gap-3">
@@ -188,8 +188,8 @@ const LandingPage = () => {
       {/* Marquee Banner */}
       <div className="bg-[#8B5CF6] text-white py-5 overflow-hidden border-y border-[#7C3AED]">
         <div className="flex animate-marquee whitespace-nowrap">
-          {[...Array(10)].map((_, i) => (
-            <div key={i} className="flex items-center gap-6 px-6">
+          {[...Array(10)].map((_, i) =>
+          <div key={i} className="flex items-center gap-6 px-6">
               <span className="text-xs tracking-[0.25em] uppercase font-medium text-[#E9D5FF]">
                 Built with councils, not at them
               </span>
@@ -211,7 +211,7 @@ const LandingPage = () => {
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#E9D5FF]/50"></span>
             </div>
-          ))}
+          )}
         </div>
       </div>
 
@@ -240,8 +240,8 @@ const LandingPage = () => {
                 <img
                   src="https://static.prod-images.emergentagent.com/jobs/048b04ef-3522-45d2-bdad-dbf43f3ad159/images/7995b883076a068a48581684f342ba067f900d50addd1f507ebb86662059ee80.png"
                   alt="A diverse community gathering in a park"
-                  className="w-full h-full object-cover"
-                />
+                  className="w-full h-full object-cover" />
+
               </div>
               <div className="p-8 md:p-10">
                 <div className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase font-bold text-[#8B5CF6] mb-4">
@@ -278,8 +278,8 @@ const LandingPage = () => {
                 <img
                   src="https://images.unsplash.com/photo-1653249257009-ada4b34e0776?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBjaXR5JTIwaGFsbHxlbnwwfHx8fDE3NzgwNjExNjR8MA&ixlib=rb-4.1.0&q=85"
                   alt="Modern city hall architecture"
-                  className="w-full h-full object-cover opacity-95"
-                />
+                  className="w-full h-full object-cover opacity-95" />
+
               </div>
               <div className="p-8 md:p-10">
                 <div className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase font-bold text-[#E9D5FF] mb-4">
@@ -328,8 +328,8 @@ const LandingPage = () => {
             </div>
             <a
               href="#waitlist-form-hero"
-              className="inline-flex items-center gap-2 text-[#8B5CF6] font-medium hover:gap-3 transition-all"
-            >
+              className="inline-flex items-center gap-2 text-[#8B5CF6] font-medium hover:gap-3 transition-all">
+
               Be first in line
               <ArrowUpRight className="w-4 h-4" />
             </a>
@@ -349,7 +349,7 @@ const LandingPage = () => {
                   Get on the list
                 </div>
                 <h2 className="font-display text-3xl sm:text-5xl tracking-tight font-bold leading-tight">
-                  We're opening CivicBot ward by ward.<br />
+                  We're opening CivicBot based on the postcode.<br />
                   Make sure yours is one of them.
                 </h2>
                 <p className="mt-5 text-lg text-stone-300 max-w-xl">
@@ -366,33 +366,33 @@ const LandingPage = () => {
                       type="button"
                       onClick={() => setSelectedRoleCTA('resident')}
                       className={`text-xs tracking-wide px-4 py-2 rounded-full border transition-all ${
-                        selectedRoleCTA === 'resident'
-                          ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
-                          : 'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'
-                      }`}
-                    >
+                      selectedRoleCTA === 'resident' ?
+                      'bg-[#8B5CF6] text-white border-[#8B5CF6]' :
+                      'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'}`
+                      }>
+
                       I'm a resident
                     </button>
                     <button
                       type="button"
                       onClick={() => setSelectedRoleCTA('council')}
                       className={`text-xs tracking-wide px-4 py-2 rounded-full border transition-all ${
-                        selectedRoleCTA === 'council'
-                          ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
-                          : 'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'
-                      }`}
-                    >
+                      selectedRoleCTA === 'council' ?
+                      'bg-[#8B5CF6] text-white border-[#8B5CF6]' :
+                      'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'}`
+                      }>
+
                       I'm with a council
                     </button>
                     <button
                       type="button"
                       onClick={() => setSelectedRoleCTA('curious')}
                       className={`text-xs tracking-wide px-4 py-2 rounded-full border transition-all ${
-                        selectedRoleCTA === 'curious'
-                          ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
-                          : 'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'
-                      }`}
-                    >
+                      selectedRoleCTA === 'curious' ?
+                      'bg-[#8B5CF6] text-white border-[#8B5CF6]' :
+                      'bg-white text-stone-700 border-stone-200 hover:border-[#8B5CF6]/40'}`
+                      }>
+
                       Just curious
                     </button>
                   </div>
@@ -407,13 +407,13 @@ const LandingPage = () => {
                         value={emailCTA}
                         onChange={(e) => setEmailCTA(e.target.value)}
                         className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-full pl-12 pr-6 py-4 outline-none text-stone-900 placeholder:text-stone-400 transition-all"
-                        required
-                      />
+                        required />
+
                     </div>
                     <button
                       type="submit"
-                      className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-full px-7 py-4 font-medium transition-all duration-300 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.30)] hover:-translate-y-0.5 disabled:opacity-60 disabled:translate-y-0 inline-flex items-center justify-center gap-2 whitespace-nowrap"
-                    >
+                      className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-full px-7 py-4 font-medium transition-all duration-300 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.30)] hover:-translate-y-0.5 disabled:opacity-60 disabled:translate-y-0 inline-flex items-center justify-center gap-2 whitespace-nowrap">
+
                       Get early access
                       <ArrowRight className="w-4 h-4" />
                     </button>
@@ -434,26 +434,26 @@ const LandingPage = () => {
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
-              <img 
-                src="/civicbot-logo.jpeg" 
-                alt="CivicBot Logo" 
-                className="h-10 w-auto"
-              />
+              <img
+                src="/civicbot-logo.jpeg"
+                alt="CivicBot Logo"
+                className="h-10 w-auto" />
+
             </div>
             <div className="flex flex-col md:flex-row items-center gap-6 text-sm text-stone-600">
               <a href="mailto:info@civicbot.co.uk" className="hover:text-[#8B5CF6] transition-colors flex items-center gap-2">
                 <Mail className="w-4 h-4" />
                 info@civicbot.co.uk
               </a>
-              <p className="text-stone-500">
-                © 2025 CivicBot. Building bridges between residents and councils.
+              <p className="text-stone-600">© 2026 CivicBot. Building bridges between residents and councils.
+
               </p>
             </div>
           </div>
         </div>
       </footer>
-    </div>
-  );
+    </div>);
+
 };
 
 export default LandingPage;
