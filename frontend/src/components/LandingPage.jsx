@@ -545,7 +545,7 @@ const LandingPage = () => {
                 Terms & Conditions
               </a>
               <a 
-                href="https://www.instagram.com/civicbot_uk?igsh=MXBid2JxOWR0NGtjbQ%3D%3D&utm_source=qr"
+                href="https://www.instagram.com/civicbot_uk"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-stone-600 hover:text-[#8B5CF6] transition-colors flex items-center gap-2"

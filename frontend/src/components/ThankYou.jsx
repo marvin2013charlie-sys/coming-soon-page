@@ -79,7 +79,7 @@ const ThankYou = () => {
           </div>
           <div className="flex items-center justify-center pt-4 border-t border-stone-200">
             <a
-              href="https://www.instagram.com/civicbot_uk?igsh=MXBid2JxOWR0NGtjbQ%3D%3D&utm_source=qr"
+              href="https://www.instagram.com/civicbot_uk"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-[#8B5CF6] hover:text-[#7C3AED] font-medium transition-colors"
