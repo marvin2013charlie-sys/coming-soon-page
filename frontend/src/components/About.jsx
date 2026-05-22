@@ -198,7 +198,7 @@ const About = () => {
                 Email us
               </a>
               <a
-                href="https://www.instagram.com/civicbot_uk"
+                href="https://www.instagram.com/civic.bot"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-white border-2 border-[#8B5CF6] text-[#8B5CF6] hover:bg-[#8B5CF6] hover:text-white px-8 py-4 rounded-full font-medium transition-colors"
