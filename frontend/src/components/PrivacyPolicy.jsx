@@ -37,7 +37,7 @@ const PrivacyPolicy = () => {
             <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">
               Privacy Policy
             </h1>
-            <p className="text-stone-600">Last updated: 23 May 2026</p>
+            <p className="text-stone-600">Last updated: 24 May 2026</p>
           </div>
 
           <section className="mb-10 text-stone-600 leading-relaxed space-y-4">
@@ -52,6 +52,12 @@ const PrivacyPolicy = () => {
               it with, how long we keep it, and the rights available to you. By using our website
               <a href="https://civicbot.co.uk" className="text-[#8B5CF6] hover:underline"> civicbot.co.uk</a>
               {' '}or any related services, you confirm that you have read and understood this Policy.
+            </p>
+            <p>
+              <strong className="text-stone-900">UK data residency:</strong> Because CivicBot is built
+              to serve UK local authorities, all personal data we control is stored and processed within
+              the United Kingdom. We do not transfer council or resident personal data outside the UK.
+              See Section 5 for the limited exceptions and safeguards that apply.
             </p>
           </section>
 
@@ -115,29 +121,54 @@ const PrivacyPolicy = () => {
             <div className="text-stone-600 leading-relaxed space-y-3">
               <p>
                 We do not sell your personal data. We only share it with the following categories of recipients,
-                under written contracts requiring UK GDPR-equivalent safeguards:
+                under written contracts requiring UK GDPR-equivalent safeguards. Every processor listed
+                below has been selected on the basis that personal data is stored within the United Kingdom:
               </p>
               <ul className="list-disc pl-6 space-y-2">
-                <li><strong className="text-stone-900">Email service provider:</strong> Zoho Corporation Pvt. Ltd. (ZeptoMail) — to send our transactional emails.</li>
-                <li><strong className="text-stone-900">AI provider:</strong> Google LLC (Gemini API) — to process chatbot messages.</li>
-                <li><strong className="text-stone-900">Postcode lookup:</strong> postcodes.io (Ideal Postcodes / Open Postcode Geo, public data) — to identify your local council.</li>
-                <li><strong className="text-stone-900">Hosting & infrastructure:</strong> our cloud hosting providers (servers located in the UK or EEA where possible).</li>
-                <li><strong className="text-stone-900">Local councils:</strong> only once you actively engage with CivicBot post-launch and consent to share data to resolve a specific civic issue.</li>
-                <li><strong className="text-stone-900">Professional advisers & regulators:</strong> where legally required (e.g. ICO, HMRC, courts).</li>
+                <li><strong className="text-stone-900">Hosting &amp; database:</strong> UK-based cloud infrastructure (data centres located in England). All production databases and backups are held within the UK.</li>
+                <li><strong className="text-stone-900">Email service provider:</strong> ZeptoMail (Zoho) — configured to use UK/EU data residency for transactional email delivery.</li>
+                <li><strong className="text-stone-900">Postcode lookup:</strong> postcodes.io — a UK-based, open-data service operated in the UK.</li>
+                <li><strong className="text-stone-900">AI chatbot provider:</strong> Google Gemini API. The chatbot is used for general queries only and we do not send identifiable resident or council records to it. See Section 5 for the safeguards that apply.</li>
+                <li><strong className="text-stone-900">Local councils:</strong> only once you actively engage with CivicBot post-launch and consent to share data to resolve a specific civic issue. Data shared with councils remains in the UK.</li>
+                <li><strong className="text-stone-900">Professional advisers &amp; regulators:</strong> where legally required (e.g. ICO, HMRC, courts) within the UK.</li>
               </ul>
             </div>
           </section>
 
           <section className="mb-10">
             <h2 className="font-display text-2xl font-bold text-stone-900 mb-4">
-              <span className="text-[#8B5CF6] mr-2">5.</span>International Transfers
+              <span className="text-[#8B5CF6] mr-2">5.</span>UK Data Residency &amp; International Transfers
             </h2>
-            <p className="text-stone-600 leading-relaxed">
-              Some of our processors (e.g. Google Gemini) are based outside the UK. Where personal data
-              is transferred outside the UK, we rely on UK adequacy regulations or the International Data
-              Transfer Agreement (IDTA) / UK Addendum to the EU Standard Contractual Clauses to ensure
-              an equivalent level of protection.
-            </p>
+            <div className="text-stone-600 leading-relaxed space-y-3">
+              <p>
+                <strong className="text-stone-900">UK-only by design.</strong> All personal data that
+                CivicBot controls — including waitlist records, council data, resident contact details
+                and case information — is stored and processed exclusively within the United Kingdom.
+                Our primary databases, backups, application servers and logs are hosted in UK data
+                centres.
+              </p>
+              <p>
+                <strong className="text-stone-900">No routine overseas transfer.</strong> We do not
+                routinely transfer personal data outside the UK. Where a sub-processor offers UK or
+                EEA data residency, we always select the UK region. Council data is never transferred
+                outside the UK.
+              </p>
+              <p>
+                <strong className="text-stone-900">Limited exception — AI chatbot.</strong> Our
+                customer-facing AI chatbot is powered by the Google Gemini API, which may process the
+                content of your chat messages on infrastructure outside the UK. To mitigate this:
+              </p>
+              <ul className="list-disc pl-6 space-y-2">
+                <li>The chatbot is used for general public enquiries only — we do not send council case files, resident records or personal identifiers to it.</li>
+                <li>You are not required to enter personal data to use the chatbot.</li>
+                <li>Any transfer relies on the UK International Data Transfer Agreement (IDTA) or the UK Addendum to the EU Standard Contractual Clauses, together with Google's published technical and organisational measures.</li>
+                <li>We will replace this provider with a UK-resident alternative as soon as a commercially viable one is available, and we will update this Policy accordingly.</li>
+              </ul>
+              <p>
+                If you would prefer not to use the AI chatbot, you can contact us directly at{' '}
+                <a href="mailto:info@civicbot.co.uk" className="text-[#8B5CF6] hover:underline">info@civicbot.co.uk</a>.
+              </p>
+            </div>
           </section>
 
           <section className="mb-10">
@@ -181,10 +212,11 @@ const PrivacyPolicy = () => {
             </h2>
             <p className="text-stone-600 leading-relaxed">
               We use industry-standard technical and organisational measures including HTTPS/TLS
-              encryption in transit, access controls, hashing of credentials and encryption at rest
-              for our databases. While no online service can be 100% secure, we work to minimise risk
-              and will notify you and the ICO of a personal data breach in line with our statutory
-              obligations.
+              encryption in transit, access controls, hashing of credentials, and encryption at rest
+              for our databases. All production systems and backups are hosted in UK data centres in
+              line with our UK data residency commitment (see Section 5). While no online service can
+              be 100% secure, we work to minimise risk and will notify you and the ICO of a personal
+              data breach in line with our statutory obligations under Articles 33–34 UK GDPR.
             </p>
           </section>
 
