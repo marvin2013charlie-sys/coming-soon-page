@@ -50,6 +50,10 @@ Build a landing page for CivicBot (a platform bridging residents and councils) t
 - AI Chatbot widget (Gemini)
 - Social links (Instagram, LinkedIn)
 - **[Feb 2026] Fix: `/about` blank page — added missing `Mail` lucide import in About.jsx**
+- **[May 2026] Privacy Policy page (`/privacy`) — UK GDPR / DPA 2018 / PECR compliant**
+- **[May 2026] Cookie Policy page (`/cookies`) — PECR & ICO-aligned with category table**
+- **[May 2026] Insights page (`/insights`) — coming soon hub for council updates, 3 preview cards, waitlist CTA**
+- **[May 2026] Top nav: Insights link on Landing header; Footer: Privacy, Cookie, Insights, Terms links**
 
 ## Backlog
 ### P1

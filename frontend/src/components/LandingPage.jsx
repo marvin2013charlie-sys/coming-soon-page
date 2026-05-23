@@ -100,8 +100,15 @@ const LandingPage = () => {
               className="h-16 w-auto" />
 
           </div>
-          <div className="flex items-center gap-4">
-            <span className="text-xs tracking-[0.2em] uppercase font-bold text-[#8B5CF6] hidden sm:inline-block">
+          <div className="flex items-center gap-4 sm:gap-6">
+            <a
+              href="/insights"
+              data-testid="nav-insights-link"
+              className="hidden sm:inline-block text-sm font-medium text-stone-700 hover:text-[#8B5CF6] transition-colors"
+            >
+              Insights
+            </a>
+            <span className="text-xs tracking-[0.2em] uppercase font-bold text-[#8B5CF6] hidden md:inline-block">
               Coming Soon
             </span>
             <a
@@ -532,14 +539,35 @@ const LandingPage = () => {
 
             </div>
             <div className="flex flex-col md:flex-row items-center gap-6 text-sm">
-              <a 
-                href="/about" 
+              <a
+                href="/about"
                 className="text-stone-600 hover:text-[#8B5CF6] transition-colors"
               >
                 About
               </a>
-              <a 
-                href="/terms" 
+              <a
+                href="/insights"
+                data-testid="footer-insights-link"
+                className="text-stone-600 hover:text-[#8B5CF6] transition-colors"
+              >
+                Insights
+              </a>
+              <a
+                href="/privacy"
+                data-testid="footer-privacy-link"
+                className="text-stone-600 hover:text-[#8B5CF6] transition-colors"
+              >
+                Privacy Policy
+              </a>
+              <a
+                href="/cookies"
+                data-testid="footer-cookies-link"
+                className="text-stone-600 hover:text-[#8B5CF6] transition-colors"
+              >
+                Cookie Policy
+              </a>
+              <a
+                href="/terms"
                 className="text-stone-600 hover:text-[#8B5CF6] transition-colors"
               >
                 Terms & Conditions
