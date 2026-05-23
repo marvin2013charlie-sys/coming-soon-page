@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Target, Users, Building2, Shield, Heart, Zap } from 'lucide-react';
+import { ArrowLeft, Target, Users, Building2, Shield, Heart, Zap, Mail } from 'lucide-react';
 import ChatbotWidget from './ChatbotWidget';
 
 const About = () => {
