@@ -11,37 +11,41 @@ const LandingPage = () => {
   const [emailCTA, setEmailCTA] = useState('');
   const [postcode, setPostcode] = useState('');
   const [postcodeCTA, setPostcodeCTA] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [firstNameCTA, setFirstNameCTA] = useState('');
+  const [issue, setIssue] = useState('');
+  const [issueCTA, setIssueCTA] = useState('');
+  const [urgency, setUrgency] = useState('');
+  const [urgencyCTA, setUrgencyCTA] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Form submitted:', { email, role: selectedRole, postcode });
-    
     try {
       const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/waitlist/signup`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email: email,
+          email,
           role: selectedRole,
-          postcode: postcode
+          postcode,
+          first_name: firstName || null,
+          issue: selectedRole === 'resident' ? (issue || null) : null,
+          urgency: selectedRole === 'resident' ? (urgency || null) : null,
         })
       });
-      
       const data = await response.json();
-      
       if (response.ok) {
-        // Navigate to thank you page with council info
-        navigate('/thank-you', { 
-          state: { 
+        if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+          window.gtag('event', 'waitlist_signup', { role: selectedRole, council: data.council_name || 'unknown' });
+        }
+        navigate('/thank-you', {
+          state: {
             councilName: data.council_name,
             councilArea: data.council_area,
             postcode: data.postcode
-          } 
+          }
         });
       } else {
-        // Show error message
         alert(data.detail || 'Failed to join waitlist. Please try again.');
       }
     } catch (error) {
@@ -52,34 +56,32 @@ const LandingPage = () => {
 
   const handleSubmitCTA = async (e) => {
     e.preventDefault();
-    console.log('CTA Form submitted:', { email: emailCTA, role: selectedRoleCTA, postcode: postcodeCTA });
-    
     try {
       const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/waitlist/signup`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email: emailCTA,
           role: selectedRoleCTA,
-          postcode: postcodeCTA
+          postcode: postcodeCTA,
+          first_name: firstNameCTA || null,
+          issue: selectedRoleCTA === 'resident' ? (issueCTA || null) : null,
+          urgency: selectedRoleCTA === 'resident' ? (urgencyCTA || null) : null,
         })
       });
-      
       const data = await response.json();
-      
       if (response.ok) {
-        // Navigate to thank you page with council info
-        navigate('/thank-you', { 
-          state: { 
+        if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+          window.gtag('event', 'waitlist_signup', { role: selectedRoleCTA, council: data.council_name || 'unknown' });
+        }
+        navigate('/thank-you', {
+          state: {
             councilName: data.council_name,
             councilArea: data.council_area,
             postcode: data.postcode
-          } 
+          }
         });
       } else {
-        // Show error message
         alert(data.detail || 'Failed to join waitlist. Please try again.');
       }
     } catch (error) {
@@ -213,6 +215,39 @@ const LandingPage = () => {
                         />
                       </div>
                     </div>
+                    <input
+                      type="text"
+                      placeholder="First name (optional)"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      maxLength={80}
+                      data-testid="hero-first-name-input"
+                      className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-full px-6 py-4 outline-none text-stone-900 placeholder:text-stone-400 transition-all"
+                    />
+                    {selectedRole === 'resident' && (
+                      <>
+                        <textarea
+                          placeholder="What local issue matters most to you? (optional)"
+                          value={issue}
+                          onChange={(e) => setIssue(e.target.value)}
+                          maxLength={1000}
+                          rows={3}
+                          data-testid="hero-issue-input"
+                          className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-2xl px-6 py-4 outline-none text-stone-900 placeholder:text-stone-400 transition-all resize-none"
+                        />
+                        <select
+                          value={urgency}
+                          onChange={(e) => setUrgency(e.target.value)}
+                          data-testid="hero-urgency-input"
+                          className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-full px-6 py-4 outline-none text-stone-900 transition-all"
+                        >
+                          <option value="">How urgent is this for you? (optional)</option>
+                          <option value="low">Low — annoying but not pressing</option>
+                          <option value="medium">Medium — needs sorting soon</option>
+                          <option value="high">High — affecting daily life</option>
+                        </select>
+                      </>
+                    )}
                     <button
                       type="submit"
                       className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-full px-7 py-4 font-medium transition-all duration-300 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.30)] hover:-translate-y-0.5 disabled:opacity-60 disabled:translate-y-0 inline-flex items-center justify-center gap-2 whitespace-nowrap">
@@ -508,6 +543,39 @@ const LandingPage = () => {
                         />
                       </div>
                     </div>
+                    <input
+                      type="text"
+                      placeholder="First name (optional)"
+                      value={firstNameCTA}
+                      onChange={(e) => setFirstNameCTA(e.target.value)}
+                      maxLength={80}
+                      data-testid="cta-first-name-input"
+                      className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-full px-6 py-4 outline-none text-stone-900 placeholder:text-stone-400 transition-all"
+                    />
+                    {selectedRoleCTA === 'resident' && (
+                      <>
+                        <textarea
+                          placeholder="What local issue matters most to you? (optional)"
+                          value={issueCTA}
+                          onChange={(e) => setIssueCTA(e.target.value)}
+                          maxLength={1000}
+                          rows={3}
+                          data-testid="cta-issue-input"
+                          className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-2xl px-6 py-4 outline-none text-stone-900 placeholder:text-stone-400 transition-all resize-none"
+                        />
+                        <select
+                          value={urgencyCTA}
+                          onChange={(e) => setUrgencyCTA(e.target.value)}
+                          data-testid="cta-urgency-input"
+                          className="w-full bg-white border border-stone-200 focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#E9D5FF] rounded-full px-6 py-4 outline-none text-stone-900 transition-all"
+                        >
+                          <option value="">How urgent is this for you? (optional)</option>
+                          <option value="low">Low — annoying but not pressing</option>
+                          <option value="medium">Medium — needs sorting soon</option>
+                          <option value="high">High — affecting daily life</option>
+                        </select>
+                      </>
+                    )}
                     <button
                       type="submit"
                       className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-full px-7 py-4 font-medium transition-all duration-300 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.30)] hover:-translate-y-0.5 disabled:opacity-60 disabled:translate-y-0 inline-flex items-center justify-center gap-2 whitespace-nowrap">

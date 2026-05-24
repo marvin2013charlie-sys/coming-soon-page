@@ -45,13 +45,16 @@ const AdminDashboard = () => {
   };
 
   const downloadCSV = () => {
-    const headers = ['Email', 'Role', 'Postcode', 'Council Name', 'Council Area', 'Email Sent', 'Created At'];
+    const headers = ['Email', 'First Name', 'Role', 'Postcode', 'Council Name', 'Council Area', 'Issue', 'Urgency', 'Email Sent', 'Created At'];
     const rows = waitlistData.map(entry => [
       entry.email,
+      entry.first_name || '',
       entry.role,
       entry.postcode,
       entry.council_name || 'N/A',
       entry.council_area || 'N/A',
+      (entry.issue || '').replace(/"/g, "'"),
+      entry.urgency || '',
       entry.email_sent ? 'Yes' : 'No',
       new Date(entry.created_at).toLocaleString()
     ]);
@@ -199,10 +202,12 @@ const AdminDashboard = () => {
                   <thead className="bg-stone-50 border-b border-stone-200">
                     <tr>
                       <th className="text-left px-6 py-4 text-xs font-bold text-stone-600 uppercase tracking-wider">Email</th>
+                      <th className="text-left px-6 py-4 text-xs font-bold text-stone-600 uppercase tracking-wider">Name</th>
                       <th className="text-left px-6 py-4 text-xs font-bold text-stone-600 uppercase tracking-wider">Role</th>
                       <th className="text-left px-6 py-4 text-xs font-bold text-stone-600 uppercase tracking-wider">Postcode</th>
                       <th className="text-left px-6 py-4 text-xs font-bold text-stone-600 uppercase tracking-wider">Council</th>
-                      <th className="text-left px-6 py-4 text-xs font-bold text-stone-600 uppercase tracking-wider">Area</th>
+                      <th className="text-left px-6 py-4 text-xs font-bold text-stone-600 uppercase tracking-wider">Issue</th>
+                      <th className="text-left px-6 py-4 text-xs font-bold text-stone-600 uppercase tracking-wider">Urgency</th>
                       <th className="text-left px-6 py-4 text-xs font-bold text-stone-600 uppercase tracking-wider">Email Sent</th>
                       <th className="text-left px-6 py-4 text-xs font-bold text-stone-600 uppercase tracking-wider">Joined</th>
                     </tr>
@@ -211,6 +216,7 @@ const AdminDashboard = () => {
                     {waitlistData.map((entry, index) => (
                       <tr key={index} className="hover:bg-stone-50 transition-colors">
                         <td className="px-6 py-4 text-sm text-stone-900">{entry.email}</td>
+                        <td className="px-6 py-4 text-sm text-stone-700">{entry.first_name || '-'}</td>
                         <td className="px-6 py-4">
                           <span className={`inline-flex px-2.5 py-1 rounded-full text-xs font-medium ${
                             entry.role === 'resident' ? 'bg-blue-100 text-blue-700' :
@@ -222,7 +228,20 @@ const AdminDashboard = () => {
                         </td>
                         <td className="px-6 py-4 text-sm text-stone-900 font-mono">{entry.postcode}</td>
                         <td className="px-6 py-4 text-sm text-stone-900">{entry.council_name || '-'}</td>
-                        <td className="px-6 py-4 text-sm text-stone-600">{entry.council_area || '-'}</td>
+                        <td className="px-6 py-4 text-sm text-stone-600 max-w-xs">
+                          <div className="line-clamp-2" title={entry.issue || ''}>{entry.issue || '-'}</div>
+                        </td>
+                        <td className="px-6 py-4">
+                          {entry.urgency ? (
+                            <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${
+                              entry.urgency === 'high' ? 'bg-red-100 text-red-700' :
+                              entry.urgency === 'medium' ? 'bg-amber-100 text-amber-700' :
+                              'bg-stone-100 text-stone-700'
+                            }`}>
+                              {entry.urgency}
+                            </span>
+                          ) : <span className="text-stone-400 text-sm">-</span>}
+                        </td>
                         <td className="px-6 py-4">
                           {entry.email_sent ? (
                             <span className="text-green-600 text-sm font-medium">✓ Sent</span>

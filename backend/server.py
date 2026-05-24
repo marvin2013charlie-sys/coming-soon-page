@@ -153,6 +153,9 @@ async def signup_waitlist(signup_data: WaitlistSignup):
             "postcode": signup_data.postcode.upper(),
             "council_name": council_info.get('council_name'),
             "council_area": council_info.get('council_area'),
+            "first_name": (signup_data.first_name or "").strip() or None,
+            "issue": (signup_data.issue or "").strip() or None,
+            "urgency": signup_data.urgency,
             "created_at": datetime.now(timezone.utc),
             "email_sent": False,
             "email_sent_at": None
