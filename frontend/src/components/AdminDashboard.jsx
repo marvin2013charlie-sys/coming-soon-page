@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Users, MapPin, Mail, Download, RefreshCw } from 'lucide-react';
+import { ArrowLeft, Users, MapPin, Mail, Download, RefreshCw, FileText, LogOut } from 'lucide-react';
 import ChatbotWidget from './ChatbotWidget';
+import { useAuth } from '../context/AuthContext';
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
   const [waitlistData, setWaitlistData] = useState([]);
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -16,12 +18,12 @@ const AdminDashboard = () => {
     
     try {
       // Fetch stats
-      const statsResponse = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/waitlist/stats`);
+      const statsResponse = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/waitlist/stats`, { credentials: 'include' });
       const statsData = await statsResponse.json();
       setStats(statsData);
 
       // Fetch all waitlist entries
-      const waitlistResponse = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/admin/waitlist`);
+      const waitlistResponse = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/admin/waitlist`, { credentials: 'include' });
       const waitlistJson = await waitlistResponse.json();
       setWaitlistData(waitlistJson);
       
@@ -36,6 +38,11 @@ const AdminDashboard = () => {
   useEffect(() => {
     fetchData();
   }, []);
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/login');
+  };
 
   const downloadCSV = () => {
     const headers = ['Email', 'Role', 'Postcode', 'Council Name', 'Council Area', 'Email Sent', 'Created At'];
@@ -79,13 +86,25 @@ const AdminDashboard = () => {
               <p className="text-sm text-stone-500">Waitlist Management</p>
             </div>
           </div>
-          <button
-            onClick={() => navigate('/')}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-medium transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Home
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => navigate('/admin/blogs')}
+              data-testid="admin-to-blogs-btn"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-white border border-stone-200 rounded-full text-sm font-medium text-stone-700 hover:bg-stone-50 transition-colors"
+            >
+              <FileText className="w-4 h-4" />
+              Blog Manager
+            </button>
+            <span className="hidden md:inline text-xs text-stone-500">{user?.email}</span>
+            <button
+              onClick={handleLogout}
+              data-testid="admin-logout-btn"
+              className="flex items-center gap-2 px-4 py-2 bg-white border border-stone-200 rounded-full text-sm font-medium text-stone-700 hover:bg-stone-50 transition-colors"
+            >
+              <LogOut className="w-4 h-4" />
+              Logout
+            </button>
+          </div>
         </div>
       </header>
 
