@@ -5,7 +5,7 @@ import {
   LogOut, AlertCircle, Eye, EyeOff, Image as ImageIcon, X, Loader2, Users,
 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
-import { useAuth } from '../context/AuthContext';
+import { useAuth, authFetch } from '../context/AuthContext';
 
 const API = process.env.REACT_APP_BACKEND_URL;
 const CATEGORIES = ['Council Innovation', 'Civic Data', 'Resident Voice', 'Updates'];
@@ -35,7 +35,7 @@ const BlogAdmin = () => {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch(`${API}/api/admin/blogs`, { credentials: 'include' });
+      const res = await authFetch(`${API}/api/admin/blogs`);
       if (!res.ok) throw new Error('Failed to load blogs');
       const data = await res.json();
       setBlogs(data);
@@ -90,9 +90,8 @@ const BlogAdmin = () => {
         ? `${API}/api/admin/blogs`
         : `${API}/api/admin/blogs/${editing}`;
       const method = editing === 'new' ? 'POST' : 'PUT';
-      const res = await fetch(url, {
+      const res = await authFetch(url, {
         method,
-        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
@@ -110,9 +109,8 @@ const BlogAdmin = () => {
   const handleDelete = async (blog) => {
     if (!window.confirm(`Delete blog post "${blog.title}"? This cannot be undone.`)) return;
     try {
-      const res = await fetch(`${API}/api/admin/blogs/${blog.id}`, {
+      const res = await authFetch(`${API}/api/admin/blogs/${blog.id}`, {
         method: 'DELETE',
-        credentials: 'include',
       });
       if (!res.ok) throw new Error('Delete failed');
       await fetchBlogs();

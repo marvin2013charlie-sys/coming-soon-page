@@ -110,6 +110,8 @@ async def auth_login(payload: LoginRequest, request: Request, response: Response
         "email": user["email"],
         "name": user.get("name", "Admin"),
         "role": user.get("role", "admin"),
+        "access_token": access,
+        "refresh_token": refresh,
     }
 
 

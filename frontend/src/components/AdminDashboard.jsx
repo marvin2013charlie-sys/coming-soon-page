@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Users, MapPin, Mail, Download, RefreshCw, FileText, LogOut } from 'lucide-react';
 import ChatbotWidget from './ChatbotWidget';
 import { useAuth } from '../context/AuthContext';
+import { authFetch } from '../context/AuthContext';
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -18,12 +19,12 @@ const AdminDashboard = () => {
     
     try {
       // Fetch stats
-      const statsResponse = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/waitlist/stats`, { credentials: 'include' });
+      const statsResponse = await authFetch(`${process.env.REACT_APP_BACKEND_URL}/api/waitlist/stats`);
       const statsData = await statsResponse.json();
       setStats(statsData);
 
       // Fetch all waitlist entries
-      const waitlistResponse = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/admin/waitlist`, { credentials: 'include' });
+      const waitlistResponse = await authFetch(`${process.env.REACT_APP_BACKEND_URL}/api/admin/waitlist`);
       const waitlistJson = await waitlistResponse.json();
       setWaitlistData(waitlistJson);
       

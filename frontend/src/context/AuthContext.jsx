@@ -3,6 +3,7 @@ import React, { createContext, useContext, useEffect, useState, useCallback } fr
 const AuthContext = createContext(null);
 
 const API = process.env.REACT_APP_BACKEND_URL;
+const TOKEN_KEY = 'cb_access_token';
 
 function formatApiErrorDetail(detail) {
   if (detail == null) return 'Something went wrong. Please try again.';
@@ -16,17 +17,38 @@ function formatApiErrorDetail(detail) {
   return String(detail);
 }
 
+export const getStoredToken = () => {
+  try {
+    return localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+};
+
+export const authFetch = (url, options = {}) => {
+  const token = getStoredToken();
+  const headers = { ...(options.headers || {}) };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+  return fetch(url, { ...options, headers, credentials: 'include' });
+};
+
 export const AuthProvider = ({ children }) => {
   // null = checking, false = not authenticated, object = user
   const [user, setUser] = useState(null);
 
   const checkAuth = useCallback(async () => {
+    const token = getStoredToken();
+    if (!token) {
+      setUser(false);
+      return;
+    }
     try {
-      const res = await fetch(`${API}/api/auth/me`, { credentials: 'include' });
+      const res = await authFetch(`${API}/api/auth/me`);
       if (res.ok) {
         const data = await res.json();
         setUser(data);
       } else {
+        try { localStorage.removeItem(TOKEN_KEY); } catch { /* ignore */ }
         setUser(false);
       }
     } catch {
@@ -49,19 +71,21 @@ export const AuthProvider = ({ children }) => {
     if (!res.ok) {
       throw new Error(formatApiErrorDetail(data.detail) || 'Login failed');
     }
-    setUser(data);
-    return data;
+    if (data.access_token) {
+      try { localStorage.setItem(TOKEN_KEY, data.access_token); } catch { /* ignore */ }
+    }
+    const { access_token: _a, refresh_token: _r, ...userInfo } = data;
+    setUser(userInfo);
+    return userInfo;
   };
 
   const logout = async () => {
     try {
-      await fetch(`${API}/api/auth/logout`, {
-        method: 'POST',
-        credentials: 'include',
-      });
+      await authFetch(`${API}/api/auth/logout`, { method: 'POST' });
     } catch {
       /* noop */
     }
+    try { localStorage.removeItem(TOKEN_KEY); } catch { /* ignore */ }
     setUser(false);
   };
 
