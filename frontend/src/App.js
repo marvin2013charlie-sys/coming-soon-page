@@ -12,6 +12,7 @@ import AdminDashboard from "./components/AdminDashboard";
 import BlogAdmin from "./components/BlogAdmin";
 import LoginPage from "./components/LoginPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import CookieConsent from "./components/CookieConsent";
 import { AuthProvider } from "./context/AuthContext";
 
 function App() {
@@ -47,6 +48,7 @@ function App() {
             />
           </Routes>
         </BrowserRouter>
+        <CookieConsent />
       </AuthProvider>
     </div>
   );

@@ -28,8 +28,16 @@
         <script>
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
+          // PECR-compliant default: deny analytics/ads until user consents (Consent Mode v2)
+          gtag('consent', 'default', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied',
+            wait_for_update: 500
+          });
           gtag('js', new Date());
-          gtag('config', 'G-Y806PF1TQK');
+          gtag('config', 'G-Y806PF1TQK', { anonymize_ip: true });
         </script>
 
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>

@@ -4,6 +4,7 @@ ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
 from fastapi import FastAPI, APIRouter, HTTPException, status, Depends, Request, Response
+from fastapi.responses import PlainTextResponse, Response as FastAPIResponse
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
@@ -332,6 +333,50 @@ async def chat(message: ChatMessage):
     except Exception as e:
         logger.error(f"Error in chat endpoint: {e}")
         raise HTTPException(status_code=500, detail="Failed to process chat message")
+
+
+# ------------------- SEO Route -------------------
+SITE_BASE_URL = os.environ.get("SITE_BASE_URL", "https://civicbot.co.uk")
+
+STATIC_PAGES = [
+    ("/", "1.0", "weekly"),
+    ("/about", "0.8", "monthly"),
+    ("/insights", "0.9", "weekly"),
+    ("/privacy", "0.5", "yearly"),
+    ("/cookies", "0.5", "yearly"),
+    ("/terms", "0.5", "yearly"),
+]
+
+
+@api_router.get("/sitemap.xml", include_in_schema=False)
+async def sitemap():
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    urls = []
+    for path, prio, freq in STATIC_PAGES:
+        urls.append(
+            f"<url><loc>{SITE_BASE_URL}{path}</loc><lastmod>{now}</lastmod>"
+            f"<changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
+        )
+    try:
+        blogs = await db.blogs.find({"published": True}).sort("updated_at", -1).to_list(500)
+        for b in blogs:
+            lastmod = (b.get("updated_at") or b.get("created_at"))
+            lastmod_str = lastmod.strftime("%Y-%m-%d") if lastmod else now
+            urls.append(
+                f"<url><loc>{SITE_BASE_URL}/insights/{b['slug']}</loc>"
+                f"<lastmod>{lastmod_str}</lastmod><changefreq>monthly</changefreq>"
+                f"<priority>0.7</priority></url>"
+            )
+    except Exception as e:
+        logger.error(f"sitemap blogs error: {e}")
+
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls)
+        + "\n</urlset>"
+    )
+    return FastAPIResponse(content=xml, media_type="application/xml")
 
 
 # Include the router in the main app
