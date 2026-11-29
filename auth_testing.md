@@ -2,7 +2,7 @@
 
 ## Admin Credentials
 - Email: `admin@civicbot.co.uk`
-- Password: `CivicBot2026!`
+- Password: (removed - set via the ADMIN_PASSWORD environment variable)
 
 ## Step 1 — MongoDB Verification
 ```
@@ -17,7 +17,7 @@ Expected: bcrypt hash starting with `$2b$`. Index on `users.email` unique. Index
 ```
 curl -c cookies.txt -X POST http://localhost:8001/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"admin@civicbot.co.uk","password":"CivicBot2026!"}'
+    -d '{"email":"admin@civicbot.co.uk","password":"<ADMIN_PASSWORD>"}'
 ```
 Expected: HTTP 200, body returns `{ id, email, name, role: "admin" }`, response sets `access_token` + `refresh_token` cookies (httpOnly).
 
